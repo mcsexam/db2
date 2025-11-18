@@ -1,0 +1,22 @@
+publishers
+db.publishers.insertMany([{pub_id:"P1", name:"Lokmat", state:"Maharashtra"}, {pub_id:"P2", name:"Sakal", state:"Maharashtra"}, {pub_id:"P3", name:"Gujarat Samachar", state:"Gujrat"}, {pub_id:"P4", name:"Divya Bhaskar", state:"Gujrat"}, {pub_id:"P5", name:"Times Group", state:"Maharashtra"}])
+
+newspapers
+db.newspapers.insertMany([{news_id:"N1", pub_id:"P1", name:"Lokmat", language:"Marathi", sale:50000, state:"Maharashtra"}, {news_id:"N2", pub_id:"P2", name:"Sakal", language:"Marathi", sale:45000, state:"Maharashtra"}, {news_id:"N3", pub_id:"P3", name:"Gujarat Samachar", language:"Gujarati", sale: 60000, state:"Gujrat"}, {news_id:"N4", pub_id:"P4", name:"Divya Bhaskar", language:"Gujarati", sale: 58000, state:"Gujrat"}, {news_id:"N5", pub_id:"P5", name:"Times of India", language:"English", sale: 70000, state:"Maharashtra"}])
+
+cities
+db.cities.insertMany([{city_id:"C1", news_id:"N1", city:"NASHIK"}, {city_id:"C2", news_id:"N2", city:"PUNE"}, {city_id:"C3", news_id:"N3", city:"AHMEDABAD"}, {city_id:"C4", news_id:"N5", city:"MUMBAI"}, {city_id:"C5", news_id:"N1", city:"AURANGABAD"}])
+
+3) Queries
+
+a) List all newspapers available in NASHIK city\
+db.cities.find({city:"NASHIK"})
+
+b) List all the newspapers of Marathi language
+db.newspapers.find({language:"Marathi"})
+
+c) Count publishers of Gujrat state
+db.publishers.count({state:"Gujrat"})
+
+d) Cursor to show highest sale newspapers in Maharashtra
+var c = db.newspapers.find({state:"Maharashtra"}).sort({sale:-1}); while(c.hasNext()){printjson(c.next());}
